@@ -21,7 +21,7 @@ pipeline {
     stage('Checkout Dev Repo') {
     steps {
         dir('dev-app') {
-            git branch: 'main',
+            git branch: 'master',
                 url: 'https://github.com/IamShlokzz/IamShlokzz.github.io.git'
             // add credentialsId: '<id>' if the dev repo is private
         }
