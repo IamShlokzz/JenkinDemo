@@ -9,7 +9,6 @@ pipeline {
 
     environment {
         CI = 'true'
-        PLAYWRIGHT_JUNIT_OUTPUT_NAME = 'test-results/junit.xml'
     }
 
     stages {
@@ -37,9 +36,9 @@ pipeline {
             steps {
                 script {
                     if (isUnix()) {
-                        sh 'npx playwright test --reporter=html,junit'
+                        sh 'npx playwright test'
                     } else {
-                        bat 'npx playwright test --reporter=html,junit'
+                        bat 'npx playwright test'
                     }
                 }
             }
