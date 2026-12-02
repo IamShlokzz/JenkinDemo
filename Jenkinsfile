@@ -9,6 +9,7 @@ pipeline {
 
     environment {
         CI = 'true'
+        APP_DIR = 'dev-app'
     }
 
     stages {
@@ -17,7 +18,15 @@ pipeline {
                 checkout scm
             }
         }
-
+    stage('Checkout Dev Repo') {
+    steps {
+        dir('dev-app') {
+            git branch: 'main',
+                url: 'https://github.com/IamShlokzz/IamShlokzz.github.io.git'
+            // add credentialsId: '<id>' if the dev repo is private
+        }
+    }
+}
         stage('Install dependencies') {
             steps {
                 script {
